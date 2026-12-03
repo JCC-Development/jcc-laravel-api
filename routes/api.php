@@ -9,4 +9,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 
-Route::apiResource('tasks', TaskController::class);
+// Route::apiResource('tasks', TaskController::class);
+Route::middleware(["api.key", "throttle:30,1"])->group(function () {
+    Route::apiResource("tasks", TaskController::class);
+});
